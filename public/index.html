@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PEOPLE Magazine - Comment Moderation Tool</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🗣️ PEOPLE Magazine Comment Moderation Tool</h1>
+      <p class="subtitle">Analyze comments from PEOPLE.com articles</p>
+    </header>
+
+    <main>
+      <!-- Input Section -->
+      <section class="input-section">
+        <h2>Enter Article URLs</h2>
+        <p class="help-text">Paste up to 50 PEOPLE.com article URLs (one per line)</p>
+        <textarea
+          id="urlInput"
+          placeholder="https://people.com/article-1&#10;https://people.com/article-2&#10;https://people.com/article-3"
+          rows="8"
+        ></textarea>
+        <p id="urlCounter" class="url-counter">0 URLs entered</p>
+        <div class="button-group">
+          <button id="analyzeBtn" class="btn btn-primary">
+            <span class="btn-icon">🔍</span> Analyze Comments
+          </button>
+          <button id="clearBtn" class="btn btn-secondary">
+            <span class="btn-icon">🗑️</span> Clear
+          </button>
+        </div>
+      </section>
+
+      <!-- Progress Section -->
+      <section id="progressSection" class="progress-section hidden">
+        <h2>Processing...</h2>
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <p id="progressText" class="progress-text">0 / 0 URLs processed</p>
+      </section>
+
+      <!-- Results Section -->
+      <section id="resultsSection" class="results-section hidden">
+        <div class="results-header">
+          <h2>Analysis Results</h2>
+          <div class="stats">
+            <div class="stat-card">
+              <span class="stat-label">Total URLs</span>
+              <span id="totalUrls" class="stat-value">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Warranted Comments</span>
+              <span id="warrantedCount" class="stat-value">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Total Comments</span>
+              <span id="totalComments" class="stat-value">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Execution Time</span>
+              <span id="executionTime" class="stat-value">0</span>
+              <span class="stat-unit">seconds</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-tabs">
+          <button class="tab-btn active" data-filter="warranted">
+            Warranted Comments
+          </button>
+          <button class="tab-btn" data-filter="all">
+            All Comments
+          </button>
+          <button class="tab-btn" data-filter="not-warranted">
+            Not Warranted
+          </button>
+          <button class="tab-btn" data-filter="no-comments">
+            No Comments / 404
+          </button>
+        </div>
+
+        <!-- Export Buttons -->
+        <div class="export-section">
+          <button id="exportPdfBtn" class="btn btn-export">
+            <span class="btn-icon">📄</span> Export PDF
+          </button>
+          <button id="exportCsvBtn" class="btn btn-export">
+            <span class="btn-icon">📊</span> Export CSV
+          </button>
+        </div>
+
+        <!-- Results Table -->
+        <div class="table-container">
+          <table id="resultsTable">
+            <thead>
+              <tr>
+                <th>URL</th>
+                <th>Comment</th>
+                <th>Classification</th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody">
+              <!-- Results will be inserted here -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2025 PEOPLE Magazine - Comment Moderation Tool</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
